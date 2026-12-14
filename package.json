@@ -1,0 +1,17 @@
+{
+  "name": "always-on-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,blue \"pnpm.cmd --filter @always-on/server dev\" \"pnpm.cmd --filter @always-on/web dev\"",
+    "build": "pnpm.cmd --filter @always-on/shared build && pnpm.cmd --filter @always-on/server build && pnpm.cmd --filter @always-on/web build",
+    "typecheck": "pnpm.cmd --filter @always-on/shared typecheck && pnpm.cmd --filter @always-on/server typecheck && pnpm.cmd --filter @always-on/web typecheck",
+    "test": "pnpm.cmd --filter @always-on/server test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
